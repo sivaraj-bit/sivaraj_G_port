@@ -1,86 +1,129 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
-import projects from "../data/projects";
+import { useEffect, useState } from "react";
+import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
 import { navLinks } from "../data/navLinks";
 import { socialLinks } from "../data/socials";
 
-const featuredProjects = projects.filter((project) => project.featured);
+const HEADLINE = "Let's work together";
+
+// Animations used only by the footer
+const styles = `
+  @keyframes wave {
+    0%, 40%, 100% { transform: translateY(0); }
+    20% { transform: translateY(-0.25em); }
+  }
+  @keyframes float-up {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+`;
+
+// Current time in India, so recruiters know when you are likely to be awake
+function getTime() {
+  return new Date().toLocaleTimeString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+const underline =
+  "bg-gradient-to-r from-brand to-brand bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-300 hover:bg-[length:100%_2px]";
 
 function Footer() {
+  const [copied, setCopied] = useState(false);
+  const [time, setTime] = useState(getTime);
   const year = new Date().getFullYear();
   const email = socialLinks.find((link) => link.name === "Email");
   const emailAddress = email?.href.replace("mailto:", "");
 
-  return (
-    <footer className="border-t border-line bg-card text-ink">
-      <div className="mx-auto max-w-7xl px-6 md:px-10">
-        {/* Top band */}
-        <div className="flex flex-col gap-6 border-b border-line py-12 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-xl">
-            <h2 className="text-2xl font-bold md:text-3xl">
-              Looking for a developer to join your team?
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-muted sm:text-base">
-              I am open to entry-level full stack roles. Send me a message and
-              I will get back to you.
-            </p>
-          </div>
+  // Update the clock every 30 seconds
+  useEffect(() => {
+    const timer = setInterval(() => setTime(getTime()), 30000);
+    return () => clearInterval(timer);
+  }, []);
 
-          <div className="flex flex-wrap gap-3">
-            {email && (
-              <a
-                href={email.href}
-                className="inline-flex items-center gap-1.5 rounded-full bg-brand px-7 py-3 text-sm font-semibold text-page transition-colors duration-300 hover:bg-brand-dark"
-              >
-                Email Me
-                <ArrowUpRight size={16} />
-              </a>
-            )}
-            <a
-              href="/Sivaraj_G_CV.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-line px-7 py-3 text-sm font-semibold text-ink transition-colors duration-300 hover:border-brand hover:text-brand"
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked: open the email app instead
+      window.location.href = email.href;
+    }
+  };
+
+  return (
+    <footer className="border-t border-line bg-card px-5 text-center text-ink md:px-10">
+      <style>{styles}</style>
+
+      <div className="mx-auto max-w-5xl">
+        {/* Waving headline */}
+        <h2
+          aria-label={HEADLINE}
+          className="flex flex-wrap justify-center gap-x-[0.3em] pt-20 font-display text-4xl font-bold tracking-tight sm:text-6xl"
+        >
+          {HEADLINE.split(" ").map((word, w) => (
+            <span key={word} aria-hidden="true" className="inline-flex">
+              {word.split("").map((letter, i) => (
+                <span
+                  key={i}
+                  className="inline-block motion-reduce:!animate-none"
+                  style={{
+                    animation: `wave 3s ease-in-out ${(w * 5 + i) * 0.08}s infinite`,
+                  }}
+                >
+                  {letter}
+                </span>
+              ))}
+            </span>
+          ))}
+        </h2>
+
+        <p className="mx-auto mt-4 max-w-md leading-7 text-muted">
+          I am open to entry-level full stack roles.
+        </p>
+
+        {/* Email and CV */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          {email && (
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex max-w-full items-center gap-2 rounded-lg border-b-4 border-brand-dark bg-brand px-6 py-3 text-sm font-semibold text-page active:translate-y-1 active:border-b-0"
             >
-              View My CV
-              <ArrowUpRight size={16} />
-            </a>
-          </div>
+              <span className="break-all">
+                {copied ? "Email copied!" : emailAddress}
+              </span>
+              {copied ? (
+                <Check size={16} className="shrink-0" />
+              ) : (
+                <Copy size={16} className="shrink-0" />
+              )}
+            </button>
+          )}
+          <a
+            href="/Sivaraj_G_CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-b-4 border-line px-6 py-3 text-sm font-semibold hover:border-brand hover:text-brand"
+          >
+            View My CV
+            <ArrowUpRight size={16} />
+          </a>
         </div>
 
-        {/* Columns */}
-        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.2fr_1.2fr]">
-          {/* About */}
-          <div>
-            <a
-              href="#home"
-              className="font-display text-2xl font-bold tracking-tight"
-            >
-              Sivaraj<span className="text-brand">.</span>
-            </a>
+        <p className="mt-6 font-mono text-xs text-muted">
+          My local time: {time} (India)
+        </p>
 
-            <p className="mt-4 max-w-xs text-sm leading-7 text-muted">
-              Fresher full stack developer building responsive web applications
-              with React, Node.js and MongoDB.
-            </p>
-
-            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium">
-              <span className="h-2 w-2 rounded-full bg-brand" />
-              Open to entry-level opportunities
-            </p>
-          </div>
-
-          {/* Quick links */}
+        {/* Links */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-6 border-t border-line py-8 md:flex-row">
           <nav aria-label="Footer">
-            <h3 className="mb-5 text-sm font-semibold uppercase tracking-wider">
-              Quick Links
-            </h3>
-            <ul className="space-y-3">
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-medium">
               {navLinks.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-muted transition-colors duration-300 hover:text-brand"
-                  >
+                  <a href={link.href} className={underline}>
                     {link.label}
                   </a>
                 </li>
@@ -88,83 +131,38 @@ function Footer() {
             </ul>
           </nav>
 
-          {/* Featured projects */}
-          <div>
-            <h3 className="mb-5 text-sm font-semibold uppercase tracking-wider">
-              Featured Projects
-            </h3>
-            <ul className="space-y-3">
-              {featuredProjects.map((project) => (
-                <li key={project.number}>
+          <ul className="flex gap-3">
+            {socialLinks
+              .filter((link) => link.name !== "Resume")
+              .map(({ name, href, icon: Icon, external }) => (
+                <li key={name}>
                   <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-muted transition-colors duration-300 hover:text-brand"
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    aria-label={name}
+                    title={name}
+                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-b-4 border-line transition-all hover:-translate-y-1 hover:border-brand hover:text-brand"
                   >
-                    {project.name}
+                    <Icon size={18} />
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="#projects"
-                  className="inline-flex items-center gap-1 text-sm font-medium text-brand transition-colors duration-300 hover:text-brand-dark"
-                >
-                  View all projects
-                  <ArrowUpRight size={14} />
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Get in touch */}
-          <div>
-            <h3 className="mb-5 text-sm font-semibold uppercase tracking-wider">
-              Get in Touch
-            </h3>
-            <ul className="space-y-3">
-              {socialLinks
-                .filter((link) => link.name !== "Resume")
-                .map(({ name, href, icon: Icon, external }) => (
-                  <li key={name}>
-                    <a
-                      href={href}
-                      target={external ? "_blank" : undefined}
-                      rel={external ? "noopener noreferrer" : undefined}
-                      className="group inline-flex items-center gap-3 text-sm text-muted transition-colors duration-300 hover:text-brand"
-                    >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors duration-300 group-hover:border-brand group-hover:text-brand">
-                        <Icon size={15} />
-                      </span>
-                      <span className="break-all">
-                        {name === "Email" ? emailAddress : name}
-                      </span>
-                    </a>
-                  </li>
-                ))}
-            </ul>
-          </div>
+          </ul>
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-line py-6 text-sm text-muted sm:flex-row">
+        <div className="flex items-center justify-between gap-4 border-t border-line py-6 text-left text-sm text-muted">
           <p>
-            &copy; {year}{" "}
-            <span className="font-medium text-ink">Sivaraj G.</span> All rights
-            reserved.
+            &copy; {year} Sivaraj G. All rights reserved.
           </p>
-
-          <p className="text-xs">Built with React, Vite and Tailwind CSS</p>
-
           <a
             href="#home"
-            className="inline-flex items-center gap-2 font-medium text-ink transition-colors duration-300 hover:text-brand"
+            aria-label="Back to top"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-page motion-reduce:!animate-none"
+            style={{ animation: "float-up 2s ease-in-out infinite" }}
           >
-            Back to Top
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-surface">
-              <ArrowUp size={14} />
-            </span>
+            <ArrowUp size={18} />
           </a>
         </div>
       </div>

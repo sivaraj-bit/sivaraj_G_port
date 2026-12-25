@@ -1,12 +1,20 @@
-import { ArrowUpRight, LayoutTemplate, RefreshCw, Server } from "lucide-react";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  Check,
+  LayoutTemplate,
+  RefreshCw,
+  Server,
+} from "lucide-react";
 import { socialLinks } from "../data/socials";
 
 const email = socialLinks.find((link) => link.name === "Email");
 
-// Edit this list to what you are actually learning right now.
+// Currently learning
 const learning = ["Node.js", "MongoDB", "Firebase"];
 
-// Facts shown in the card next to the introduction
+// Facts shown in the profile card
 const facts = [
   { label: "Degree", value: "B.Sc. Data Science" },
   { label: "College", value: "Nehru Memorial College (Autonomous), Trichy" },
@@ -15,7 +23,16 @@ const facts = [
   { label: "Status", value: "Open to entry-level roles" },
 ];
 
-// How you work. Keep these true to how you really build projects.
+// Strengths
+const strengths = [
+  "Developed and deployed 4 full-stack applications.",
+  "Created responsive and interactive interfaces using React and Tailwind CSS.",
+  "Designed and integrated REST APIs using Node.js and Express.js.",
+  "Managed application data using MongoDB Atlas.",
+  "Deployed and maintained applications using Vercel and Render.",
+];
+
+// How I work
 const approach = [
   {
     Icon: LayoutTemplate,
@@ -34,8 +51,7 @@ const approach = [
   },
 ];
 
-// Replace the vague periods (for example "The beginning") with real months
-// and years when you know them.
+// My journey
 const journey = [
   {
     number: "01",
@@ -45,7 +61,6 @@ const journey = [
     detail: "Nehru Memorial College (Autonomous), Trichy",
     description:
       "Built a foundation in programming, logical thinking, data analysis and problem solving.",
-    side: "left",
   },
   {
     number: "02",
@@ -54,7 +69,6 @@ const journey = [
     subtitle: "HTML · CSS · JavaScript",
     description:
       "Started building responsive websites and learned how to turn ideas into working pages.",
-    side: "right",
   },
   {
     number: "03",
@@ -63,7 +77,6 @@ const journey = [
     subtitle: "React · Tailwind CSS",
     description:
       "Learned component-based development and built interactive web applications.",
-    side: "left",
   },
   {
     number: "04",
@@ -72,187 +85,312 @@ const journey = [
     subtitle: "Node.js · Express · MongoDB",
     description:
       "Building full stack applications, improving my skills and preparing for my first developer role.",
-    side: "right",
   },
 ];
+
+// Scroll reveal animation
+function Appear({ children, delay = 0, className = "" }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className={`transition duration-700 ease-out motion-reduce:transition-none ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+      } ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+}
+
+// Section heading
+function Heading({ children }) {
+  return (
+    <Appear className="mb-10 mt-28 text-center">
+      <h3 className="text-3xl font-bold md:text-4xl">{children}</h3>
+      <span
+        aria-hidden="true"
+        className="mx-auto mt-4 block h-1 w-12 rounded-full bg-gradient-to-r from-brand to-accent"
+      />
+    </Appear>
+  );
+}
 
 function About() {
   return (
     <section
       id="about"
-      className="overflow-hidden bg-page px-6 py-24 text-ink md:px-10 md:py-28"
+      className="bg-page px-5 py-24 text-ink md:px-10 md:py-28"
     >
-      <div className="mx-auto max-w-7xl">
-        {/* Introduction and quick facts */}
-        <div className="mb-16 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <div>
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-brand">
-              About Me
-            </p>
-            <h2 className="text-4xl font-bold md:text-6xl">
-              My journey so far<span className="text-brand">.</span>
-            </h2>
+      <style>{`
+        @keyframes about-float {
+          50% {
+            transform: translateY(-8px);
+          }
+        }
+      `}</style>
 
-            <div className="mt-8 space-y-4 leading-7 text-muted">
-              <p>
-                I graduated in 2026 with a B.Sc. in Data Science from Nehru
-                Memorial College. Data science gave me a strong base in logic
-                and problem solving, and building websites is what made me want
-                to become a developer.
+      <div className="mx-auto max-w-6xl">
+        {/* Heading */}
+        <Appear className="text-center">
+          <h2 className="text-5xl font-bold tracking-tight md:text-7xl">
+            About me<span className="text-brand">.</span>
+          </h2>
+          <p className="mt-3 text-muted">My journey so far</p>
+        </Appear>
+
+        {/* Introduction and profile card */}
+        <div className="mt-16 grid items-start gap-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
+          {/* Introduction */}
+          <div className="min-w-0 leading-7 text-muted sm:text-lg sm:leading-8">
+            <Appear>
+              <p className="border-l-4 border-brand pl-5 text-lg font-medium leading-8 text-ink sm:text-2xl sm:leading-10">
+                I'm a passionate Full Stack Developer and B.Sc. Data
+                Science graduate who enjoys transforming ideas into meaningful
+                digital experiences. My journey in web development has allowed
+                me to explore frontend and backend technologies, develop
+                real-world applications, and strengthen my problem-solving
+                skills.
               </p>
-              <p>
-                I like turning an idea into something people can use. I build
-                the interface first, add the backend it needs, and keep
-                improving each project as I learn.
+            </Appear>
+
+            <Appear delay={100}>
+              <p className="mt-7">
+                With hands-on experience in React, JavaScript, Node.js,
+                Express.js, and MongoDB, I've developed and deployed four
+                full-stack applications. I enjoy understanding how things work,
+                solving challenging problems, and continuously improving the
+                way I build software.
               </p>
-              <p className="text-ink">
-                I am open to entry-level opportunities where I can contribute,
-                learn from experienced developers and keep growing.
+            </Appear>
+
+            {/* Strengths */}
+            <ul className="mt-7 space-y-3">
+              {strengths.map((point, i) => (
+                <li key={point}>
+                  <Appear delay={i * 100} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-brand text-accent sm:mt-1">
+                      <Check size={14} strokeWidth={3} aria-hidden="true" />
+                    </span>
+                    <span className="text-base text-ink">{point}</span>
+                  </Appear>
+                </li>
+              ))}
+            </ul>
+
+            <Appear delay={100}>
+              <p className="mt-7">
+                I'm now looking for an opportunity to contribute my skills,
+                learn from experienced developers, take on meaningful
+                challenges, and grow into a well-rounded software developer.
               </p>
-            </div>
+            </Appear>
           </div>
 
-          {/* Quick facts */}
-          <aside
-            aria-label="Quick facts"
-            className="self-start rounded-2xl border border-line bg-card p-7 md:p-8"
+          {/* Profile card with updated image */}
+          <Appear
+            delay={150}
+            className="w-full max-w-md justify-self-center lg:sticky lg:top-28"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-              Quick facts
-            </p>
+            <aside
+              aria-label="Quick facts"
+              className="overflow-hidden rounded-3xl border border-line bg-card shadow-2xl lg:[animation:about-float_7s_ease-in-out_infinite] motion-reduce:[animation:none]"
+            >
+              {/* Gradient header */}
+              <div
+                aria-hidden="true"
+                className="h-24 bg-gradient-to-r from-brand to-accent"
+              />
 
-            <dl className="mt-5 divide-y divide-line">
-              {facts.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="flex flex-col gap-1 py-3 sm:flex-row sm:gap-6"
-                >
-                  <dt className="w-24 shrink-0 text-sm text-muted">
-                    {fact.label}
-                  </dt>
-                  <dd className="text-sm font-medium text-ink">{fact.value}</dd>
+              <div className="px-6 pb-7 sm:px-8">
+                {/* Profile image */}
+                <div className="relative mx-auto -mt-14 flex justify-center">
+                  <img
+                    src="/images/profile1.png"
+                    alt="Sivaraj G."
+                    width="112"
+                    height="112"
+                    loading="lazy"
+                    className="h-28 w-28 rounded-2xl border-4 border-card bg-surface object-cover object-top shadow-lg"
+                  />
                 </div>
-              ))}
-            </dl>
 
-            {email && (
-              <a
-                href={email.href}
-                className="mt-4 inline-flex items-center gap-1.5 break-all text-sm font-medium text-brand transition-colors duration-300 hover:text-brand-dark"
-              >
-                {email.href.replace("mailto:", "")}
-                <ArrowUpRight size={16} className="shrink-0" />
-              </a>
-            )}
-          </aside>
+                <h3 className="mt-4 text-center text-xl font-bold">
+                  Sivaraj G.
+                </h3>
+
+                <p className="text-center text-sm text-muted">
+                  Full Stack Developer
+                </p>
+
+                <p className="mt-1 text-center text-xs text-accent">
+                  Quick facts
+                </p>
+
+                {/* Facts */}
+                <dl className="mt-5 divide-y divide-line">
+                  {facts.map((fact) => (
+                    <div key={fact.label} className="py-3">
+                      <dt className="font-mono text-xs text-accent">
+                        {fact.label}
+                      </dt>
+                      <dd className="mt-1 text-sm font-medium text-ink">
+                        {fact.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                {/* Email */}
+                {email && (
+                  <a
+                    href={email.href}
+                    className="mt-3 flex items-center justify-center gap-1.5 break-all rounded-xl bg-surface px-4 py-3 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-page"
+                  >
+                    {email.href.replace("mailto:", "")}
+                    <ArrowUpRight size={16} className="shrink-0" />
+                  </a>
+                )}
+              </div>
+            </aside>
+          </Appear>
         </div>
+
+        {/* My journey */}
+        <Heading>My path</Heading>
+
+        <ol className="mx-auto max-w-3xl">
+          {journey.map((item, i) => (
+            <li
+              key={item.number}
+              className="sticky mb-8 last:mb-0"
+              style={{ top: `${6 + i * 1.25}rem` }}
+            >
+              <Appear delay={i * 80}>
+                <div className="relative flex min-h-[15rem] flex-col gap-4 overflow-hidden rounded-3xl border border-line bg-card p-6 shadow-[0_-10px_30px_rgba(0,0,0,0.2)] sm:flex-row sm:gap-8 sm:p-9">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-brand to-accent"
+                  />
+
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-surface font-display text-2xl font-bold text-brand">
+                    {item.number}
+                  </span>
+
+                  <div>
+                    <p className="inline-block rounded-full border border-line px-3 py-1 font-mono text-xs font-semibold text-accent">
+                      {item.period}
+                    </p>
+
+                    <h4 className="mt-3 text-2xl font-bold">
+                      {item.title}
+                    </h4>
+
+                    <p className="mt-1 text-sm font-medium text-brand">
+                      {item.subtitle}
+                    </p>
+
+                    {item.detail && (
+                      <p className="mt-1 text-sm font-medium">
+                        {item.detail}
+                      </p>
+                    )}
+
+                    <p className="mt-3 text-sm leading-7 text-muted">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              </Appear>
+            </li>
+          ))}
+        </ol>
 
         {/* How I work */}
-        <div className="mb-20">
-          <h3 className="mb-6 text-2xl font-bold">How I work</h3>
-          <ul className="grid gap-5 md:grid-cols-3">
-            {approach.map(({ Icon, title, text }) => (
-              <li
-                key={title}
-                className="rounded-2xl border border-line bg-card p-6 transition-colors duration-300 hover:border-brand"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-surface text-brand">
-                  <Icon size={20} aria-hidden="true" />
-                </span>
-                <h4 className="mt-4 font-semibold">{title}</h4>
-                <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Heading>How I work</Heading>
 
-        {/* Timeline */}
-        <div className="relative mx-auto max-w-5xl">
-          <div className="absolute bottom-0 left-4 top-0 w-px -translate-x-1/2 bg-line md:left-1/2" />
+        <ul className="grid gap-6 md:grid-cols-3">
+          {approach.map(({ Icon, title, text }, i) => (
+            <li key={title}>
+              <Appear delay={i * 120} className="h-full">
+                <div className="group h-full rounded-3xl border border-line bg-card p-7 transition duration-300 hover:-translate-y-2 hover:border-brand hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-surface text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-page">
+                    <Icon size={26} aria-hidden="true" />
+                  </span>
 
-          <ol>
-            {journey.map((item) => (
-              <li
-                key={item.number}
-                className="relative pb-14 pl-14 last:pb-0 md:grid md:grid-cols-2 md:gap-20 md:pl-0"
-              >
-                <span className="absolute left-4 top-1 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border-4 border-page bg-brand md:left-1/2">
-                  <span className="h-2 w-2 rounded-full bg-page" />
-                </span>
+                  <h4 className="mt-5 text-lg font-semibold">{title}</h4>
 
-                <div
-                  className={
-                    item.side === "left"
-                      ? "md:col-start-1 md:text-right"
-                      : "md:col-start-2"
-                  }
-                >
-                  <p className="mb-2 text-sm font-semibold tracking-wide text-brand">
-                    {item.period}
-                  </p>
-                  <h3 className="mb-1 text-2xl font-bold md:text-3xl">
-                    {item.title}
-                  </h3>
-                  <p className="mb-2 text-sm font-medium text-brand">
-                    {item.subtitle}
-                  </p>
-                  {item.detail && (
-                    <p className="mb-2 text-sm font-medium text-ink">
-                      {item.detail}
-                    </p>
-                  )}
-                  <p
-                    className={`max-w-sm text-sm leading-7 text-muted ${
-                      item.side === "left" ? "md:ml-auto" : ""
-                    }`}
-                  >
-                    {item.description}
-                  </p>
+                  <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
                 </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+              </Appear>
+            </li>
+          ))}
+        </ul>
 
         {/* Currently learning */}
         {learning.length > 0 && (
-          <div className="mx-auto mt-16 max-w-5xl rounded-2xl border border-line bg-card p-7 md:p-9">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-              Currently learning
-            </p>
+          <Appear className="mt-20 text-center">
+            <h3 className="text-xl font-bold">Currently learning</h3>
+
             <p className="mt-2 text-sm text-muted">
               I am strengthening these skills through new projects.
             </p>
-            <ul className="mt-5 flex flex-wrap gap-3">
+
+            <ul className="mt-5 flex flex-wrap justify-center gap-3">
               {learning.map((item) => (
                 <li
                   key={item}
-                  className="rounded-full border border-line bg-surface px-4 py-2 text-sm text-ink"
+                  className="flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 font-mono text-sm font-medium transition duration-300 hover:-translate-y-1 hover:border-accent motion-reduce:transform-none motion-reduce:transition-none"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full bg-accent"
+                  />
                   {item}
                 </li>
               ))}
             </ul>
-          </div>
+          </Appear>
         )}
 
         {/* Call to action */}
-        <div className="mx-auto mt-6 flex max-w-5xl flex-col items-start justify-between gap-6 rounded-2xl border border-line bg-card p-7 sm:flex-row sm:items-center md:p-9">
-          <div>
-            <p className="text-xl font-bold">What&apos;s next?</p>
-            <p className="mt-1 text-sm text-muted">
-              I am looking for my first role as a full stack developer.
-              Let&apos;s talk if you have an opening.
-            </p>
-          </div>
+        <Appear className="mt-20 border-t border-line pt-12 text-center">
+          <p className="font-display text-3xl font-bold">What's next?</p>
+
+          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted">
+            I am looking for my first role as a full stack developer. Let's
+            talk if you have an opening.
+          </p>
+
           <a
             href="#contact"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand px-7 py-3 text-sm font-semibold text-page transition-colors duration-300 hover:bg-brand-dark"
+            className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-brand px-7 py-3 text-sm font-semibold text-page transition-colors duration-300 hover:bg-brand-dark"
           >
             Get in Touch
             <ArrowUpRight size={16} />
           </a>
-        </div>
+        </Appear>
       </div>
     </section>
   );

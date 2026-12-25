@@ -50,81 +50,32 @@ function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="fixed top-0 left-0 z-50 w-full border-b border-line bg-page/90 backdrop-blur">
-      <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-10">
-        {/* Logo */}
-        <a
-          href="#home"
-          onClick={closeMenu}
-          className="font-display text-2xl font-bold tracking-tight text-ink"
-        >
-          Sivaraj<span className="text-brand">.</span>
-        </a>
-
-        {/* Desktop links */}
-        <div className="hidden items-center gap-9 md:flex">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.href.substring(1);
-            return (
-              <a
-                key={link.label}
-                href={link.href}
-                className={`relative py-1 text-sm font-medium transition-colors duration-300 ${
-                  isActive ? "text-brand" : "text-ink hover:text-brand"
-                }`}
-              >
-                {link.label}
-                <span
-                  className={`absolute -bottom-0.5 left-0 h-0.5 w-full origin-left rounded-full bg-brand transition-transform duration-300 ${
-                    isActive ? "scale-x-100" : "scale-x-0"
-                  }`}
-                />
-              </a>
-            );
-          })}
-        </div>
-
-        {/* Right side: theme toggle, Hire Me (desktop), menu button (mobile) */}
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-
+    <header className="pointer-events-none fixed left-0 top-0 z-50 w-full px-3 pt-3 md:px-6">
+      {/* Floating glass bar */}
+      <div className="pointer-events-auto mx-auto max-w-5xl overflow-hidden rounded-3xl border border-line bg-card/70 shadow-lg shadow-black/20 backdrop-blur-xl">
+        <nav className="flex h-16 items-center justify-between pl-6 pr-3">
+          {/* Logo */}
           <a
-            href="#contact"
-            className="hidden items-center gap-1.5 rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-page transition-colors duration-300 hover:bg-brand-dark md:inline-flex"
+            href="#home"
+            onClick={closeMenu}
+            className="font-display text-2xl font-bold tracking-tight text-ink"
           >
-            Hire Me
-            <ArrowUpRight size={16} />
+            Sivaraj<span className="text-accent">.</span>
           </a>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors duration-300 hover:border-brand hover:text-brand md:hidden"
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div
-          id="mobile-menu"
-          className="border-t border-line bg-page px-6 pb-6 pt-4 md:hidden"
-        >
-          <div className="flex flex-col">
+          {/* Desktop links */}
+          <div className="hidden items-center gap-1 md:flex">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
                 <a
                   key={link.label}
                   href={link.href}
-                  onClick={closeMenu}
-                  className={`border-b border-line py-3 text-base font-medium transition-colors duration-300 ${
-                    isActive ? "text-brand" : "text-ink hover:text-brand"
+                  aria-current={isActive ? "true" : undefined}
+                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
+                    isActive
+                      ? "bg-brand text-white"
+                      : "text-ink hover:bg-surface hover:text-brand"
                   }`}
                 >
                   {link.label}
@@ -133,31 +84,81 @@ function Navbar() {
             })}
           </div>
 
-          <a
-            href="#contact"
-            onClick={closeMenu}
-            className="mt-5 flex items-center justify-center gap-1.5 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-page transition-colors duration-300 hover:bg-brand-dark"
-          >
-            Hire Me
-            <ArrowUpRight size={16} />
-          </a>
+          {/* Right side: theme toggle, Hire Me (desktop), menu button (mobile) */}
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
 
-          <div className="mt-5 flex justify-center gap-3">
-            {socialLinks.map(({ name, href, icon: Icon, external }) => (
-              <a
-                key={name}
-                href={href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
-                aria-label={name}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-surface text-ink transition-colors duration-300 hover:bg-brand hover:text-page"
-              >
-                <Icon size={18} />
-              </a>
-            ))}
+            <a
+              href="#contact"
+              className="hidden items-center gap-1.5 rounded-full border border-brand px-5 py-2 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-brand hover:text-white lg:inline-flex"
+            >
+              Hire Me
+              <ArrowUpRight size={16} />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors duration-300 hover:border-brand hover:text-brand md:hidden"
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
-        </div>
-      )}
+        </nav>
+
+        {/* Mobile menu */}
+        {menuOpen && (
+          <div
+            id="mobile-menu"
+            className="border-t border-line bg-card px-6 pb-6 pt-4 md:hidden"
+          >
+            <div className="flex flex-col">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href.substring(1);
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={closeMenu}
+                    className={`border-b border-line py-3 text-base font-medium transition-colors duration-300 ${
+                      isActive ? "text-brand" : "text-ink hover:text-brand"
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
+            </div>
+
+            <a
+              href="#contact"
+              onClick={closeMenu}
+              className="mt-5 flex items-center justify-center gap-1.5 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand-dark"
+            >
+              Hire Me
+              <ArrowUpRight size={16} />
+            </a>
+
+            <div className="mt-5 flex justify-center gap-3">
+              {socialLinks.map(({ name, href, icon: Icon, external }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  aria-label={name}
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-surface text-ink transition-colors duration-300 hover:bg-brand hover:text-white"
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     </header>
   );
 }

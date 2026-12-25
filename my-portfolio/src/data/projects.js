@@ -5,12 +5,43 @@
 // Every project has a caseStudy, written from the project's README.
 //   problem   - what the project is for (shown as "The goal")
 //   built     - features you built
-//   challenge - ONE real difficulty and how you solved it (fill in yourself)
 //   learned   - what you practised
 // Empty strings are hidden on the site.
 const projects = [
   {
     number: "01",
+    name: "Smart School Connect",
+    type: "Full Stack",
+    featured: true,
+    category: "School Management App",
+    description:
+      "A school communication and task management app for teachers, parents, students and admins, with an AI assistant.",
+    technologies: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JWT",
+      "Tailwind CSS",
+    ],
+    image: "/projects_img/smartschool.png",
+    live: "https://smart-school-connect-one.vercel.app/",
+    github: "https://github.com/sivaraj-bit/Smart_School_Connect",
+    demoNote: "",
+    caseStudy: {
+      problem:
+        "Teachers, parents and students need one place to communicate and follow school tasks.",
+      built: [
+        "Separate roles for teacher, parent, student and admin",
+        "Task tracking with not completed and completed late status",
+        "AI assistant using Gemini, with Groq and NVIDIA as fallbacks",
+      ],
+      learned:
+        "Learned to design one application around four user roles, protect access with JWT, turn school task rules into clear status tracking, and keep the AI assistant available by adding fallback providers.",
+    },
+  },
+  {
+    number: "02",
     name: "BulkMail",
     type: "Full Stack",
     featured: true,
@@ -41,13 +72,12 @@ const projects = [
         "Dashboard with campaign statistics and daily activity charts",
         "Email history with search and status filters (Sent, Partial, Failed)",
       ],
-      challenge: "",
       learned:
-        "Practised building a full MERN application with JWT authentication and role-based access, integrating a third-party email API, and processing large recipient lists safely in batches.",
+        "Learned to secure a MERN application with JWT and role-based access, integrate a third-party email API, and handle large recipient lists reliably through batching, validation and duplicate removal.",
     },
   },
   {
-    number: "02",
+    number: "03",
     name: "Blog Portfolio",
     type: "Full Stack",
     featured: true,
@@ -78,13 +108,12 @@ const projects = [
         "Image uploads to Cloudinary, with image URLs stored in MongoDB Atlas",
         "REST API built with Express and Mongoose",
       ],
-      challenge: "",
       learned:
-        "Practised implementing Firebase Authentication and verifying tokens on the backend, connecting MongoDB Atlas with Mongoose, uploading images with Cloudinary, and deploying a full stack app with Vercel and Render.",
+        "Learned to protect backend routes by verifying Firebase tokens, model content with Mongoose, manage image uploads through Cloudinary, and deploy a complete full stack application on Vercel and Render.",
     },
   },
   {
-    number: "03",
+    number: "04",
     name: "Planora",
     type: "Frontend",
     category: "Frontend Application",
@@ -106,13 +135,12 @@ const projects = [
         "Events saved in LocalStorage so they stay after a refresh",
         "Responsive dark interface",
       ],
-      challenge: "",
       learned:
-        "Practised DOM manipulation, form validation, array methods such as filter and reduce, and saving and loading data with LocalStorage.",
+        "Strengthened core JavaScript by handling DOM updates and form validation, using array methods such as filter and reduce, and keeping user data saved with LocalStorage.",
     },
   },
   {
-    number: "04",
+    number: "05",
     name: "Greenden",
     type: "Frontend",
     category: "Frontend Website",
@@ -131,13 +159,12 @@ const projects = [
         "Mobile-friendly navigation and a responsive grid layout",
         "Contact form and hover effects",
       ],
-      challenge: "",
       learned:
-        "Practised building a multi-page responsive website with Tailwind CSS utilities.",
+        "Learned to plan a consistent multi-page layout and use Tailwind CSS utilities to make it work well on phones, tablets and desktops.",
     },
   },
   {
-    number: "05",
+    number: "06",
     name: "Nostra",
     type: "Frontend",
     category: "Frontend Website",
@@ -157,13 +184,12 @@ const projects = [
         "Contact form with JavaScript validation and a success message",
         "Responsive product grid with a two-column layout on small phones",
       ],
-      challenge: "",
       learned:
-        "Practised combining search and filters in JavaScript, validating forms, and building a responsive product grid.",
+        "Learned to combine search, category and rating filters in one smooth flow, give clear feedback when nothing matches, and validate user input before submission.",
     },
   },
   {
-    number: "06",
+    number: "07",
     name: "WeatherWise",
     type: "API",
     category: "React Application",
@@ -189,13 +215,12 @@ const projects = [
         "Loading indicators and error messages for invalid cities and API errors",
         "Responsive layout with a mobile menu",
       ],
-      challenge: "",
       learned:
-        "Practised calling an external API with Axios from React, handling loading and error states, and keeping the API key in an environment variable.",
+        "Learned to work with a live external API using Axios, manage loading and error states for a clear user experience, and configure the API key through an environment variable.",
     },
   },
   {
-    number: "07",
+    number: "08",
     name: "NexaFlow Login",
     type: "Full Stack",
     category: "Authentication Application",
@@ -216,16 +241,14 @@ const projects = [
         "Confirm-password check and a show or hide password toggle",
         "Error and success messages with a responsive layout",
       ],
-      challenge: "",
       learned:
-        "Practised building a React form flow with validation, and creating signup and login REST endpoints with Express.",
+        "Learned how a signup and login flow connects from end to end, from validating a React form to building the Express REST endpoints that respond to it.",
     },
   },
   {
-    number: "08",
+    number: "09",
     name: "Favourite Student List",
     type: "Frontend",
-    featured: true,
     category: "React Application",
     description:
       "A React app for managing students. Add and delete students, mark favourites, and search, filter and sort the list, with data saved in localStorage.",
@@ -251,13 +274,12 @@ const projects = [
         "Shared state with Context API, saved with localStorage",
         "Empty-state messages and a responsive layout",
       ],
-      challenge: "",
       learned:
-        "Practised state management with Context API and hooks (useState, useContext, useEffect, useMemo), client-side routing with React Router, and saving data in localStorage.",
+        "Learned to share state across pages with Context API, set up client-side routing with React Router, use useMemo for derived data and keep records saved with localStorage.",
     },
   },
   {
-    number: "09",
+    number: "10",
     name: "NumberMatch",
     type: "Frontend",
     category: "React Game",
@@ -277,9 +299,8 @@ const projects = [
         "Score of remaining chances × 10, with games played and best score saved in localStorage",
         "Play Again and Reset Game, with a responsive layout",
       ],
-      challenge: "",
       learned:
-        "Practised useState and useEffect (for the timer), props, conditional rendering, and saving the best score in localStorage.",
+        "Learned to control game logic with React state, manage a countdown timer safely with useEffect, and save the best score between visits with localStorage.",
     },
   },
 ];

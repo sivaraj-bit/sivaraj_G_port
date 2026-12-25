@@ -33,31 +33,25 @@ function Projects() {
 
   const total = filteredProjects.length;
 
+  // Featured projects get large cards, the rest go in a compact grid
+  const featured = filteredProjects.filter((project) => project.featured);
+  const others = filteredProjects.filter((project) => !project.featured);
+
   return (
-    <section
-      id="projects"
-      className="bg-page px-6 py-24 text-ink md:px-10"
-    >
+    <section id="projects" className="bg-page px-5 py-24 text-ink md:px-10 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-12 text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-brand">
-            Portfolio
-          </p>
-
-          <h2 className="text-4xl font-bold md:text-6xl">
-            My Latest <span className="text-brand">Projects</span>
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-xl leading-7 text-muted">
-            A selection of projects I have built while learning web
-            development, from static websites to full stack applications.
-            Start with the featured ones.
-          </p>
-        </div>
+        <h2 className="text-center text-5xl font-bold tracking-tight md:text-7xl">
+          Projects<span className="text-brand">.</span>
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-center leading-7 text-muted">
+          A selection of projects I have built while learning web development,
+          from static websites to full stack applications. Start with the
+          featured ones.
+        </p>
 
         {/* Filters */}
         <div
-          className="mb-12 flex flex-wrap justify-center gap-3"
+          className="mt-10 flex flex-wrap justify-center gap-3"
           role="group"
           aria-label="Filter projects"
         >
@@ -69,10 +63,10 @@ function Projects() {
                 type="button"
                 onClick={() => setActiveFilter(filter)}
                 aria-pressed={isActive}
-                className={`rounded-full border px-6 py-2.5 text-sm font-semibold transition-colors duration-300 ${
+                className={`rounded-lg border border-b-4 px-5 py-2 text-sm font-semibold transition-all ${
                   isActive
-                    ? "border-brand bg-brand text-page"
-                    : "border-line bg-surface text-ink hover:border-brand hover:text-brand"
+                    ? "translate-y-0.5 border-brand bg-brand text-page"
+                    : "border-line bg-card text-ink hover:border-brand hover:text-brand"
                 }`}
               >
                 {filter}
@@ -89,18 +83,38 @@ function Projects() {
           Showing {total} {total === 1 ? "project" : "projects"}
         </p>
 
-        {/* Grid (the key restarts the fade-in whenever the filter changes) */}
-        <div
-          key={activeFilter}
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.number}
-              project={project}
-              onOpenCaseStudy={setSelectedProject}
-            />
-          ))}
+        {/* List (the key restarts the fade-in whenever the filter changes) */}
+        <div key={activeFilter} className="mt-16">
+          {featured.length > 0 && (
+            <div className="space-y-20 lg:space-y-28">
+              {featured.map((project, index) => (
+                <ProjectCard
+                  key={project.number}
+                  project={project}
+                  flip={index % 2 === 1}
+                  onOpenCaseStudy={setSelectedProject}
+                />
+              ))}
+            </div>
+          )}
+
+          {others.length > 0 && (
+            <div className={featured.length > 0 ? "mt-24" : ""}>
+              {featured.length > 0 && (
+                <h3 className="mb-8 text-2xl font-bold">More projects</h3>
+              )}
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {others.map((project) => (
+                  <ProjectCard
+                    key={project.number}
+                    project={project}
+                    compact
+                    onOpenCaseStudy={setSelectedProject}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {total === 0 && (
@@ -109,7 +123,7 @@ function Projects() {
 
         {/* More on GitHub */}
         {github && (
-          <div className="mt-14 text-center">
+          <div className="mt-24 text-center">
             <p className="mb-4 text-sm text-muted">
               Want to see more of my code?
             </p>
@@ -117,7 +131,7 @@ function Projects() {
               href={github.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-line px-7 py-3 text-sm font-semibold text-ink transition-colors duration-300 hover:border-brand hover:text-brand"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
             >
               <FaGithub size={16} />
               See all my repositories on GitHub

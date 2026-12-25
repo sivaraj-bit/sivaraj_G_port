@@ -44,3 +44,7 @@ coverage/
 # OS and editor backups
 *.bak
 *.old
+
+# Graphify generated files
+.graphify/
+graphify-out/

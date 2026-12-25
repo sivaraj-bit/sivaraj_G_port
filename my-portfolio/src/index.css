@@ -4,30 +4,32 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ---------- Palettes ---------- */
-/* Dark (default): Dark & Orange */
+/* Dark (default): Aurora */
 :root {
   color-scheme: dark;
-  --c-page: #101010;
-  --c-card: #191919;
-  --c-surface: #242424;
-  --c-brand: #ff6900;
-  --c-brand-dark: #e05d00;
-  --c-ink: #f5f5f5;
-  --c-muted: #a3a3a3;
-  --c-line: #303030;
+  --c-page: #0b0f1a;
+  --c-card: #121829;
+  --c-surface: #1b2236;
+  --c-brand: #8b5cf6;      /* violet */
+  --c-brand-dark: #7c3aed; /* hover state for the accent */
+  --c-accent: #22d3ee;     /* cyan highlight */
+  --c-ink: #f1f3fa;
+  --c-muted: #a5aec4;
+  --c-line: #29324a;
 }
 
-/* Light: Soft Light with one deep accent */
+/* Light: Aurora */
 :root[data-theme="light"] {
   color-scheme: light;
-  --c-page: #fafaf7;       /* warm off-white */
+  --c-page: #f8f7ff;
   --c-card: #ffffff;
-  --c-surface: #f1f0eb;
-  --c-brand: #c2410c;      /* deep orange, about 5:1 contrast on the page */
-  --c-brand-dark: #9a3412; /* hover state for the accent */
-  --c-ink: #1a1a1a;
-  --c-muted: #5f5f5f;
-  --c-line: #e4e2da;
+  --c-surface: #efedfb;
+  --c-brand: #6d28d9;      /* deep violet */
+  --c-brand-dark: #5b21b6; /* hover state for the accent */
+  --c-accent: #0e7490;     /* darker cyan, readable on light */
+  --c-ink: #17142a;
+  --c-muted: #575370;
+  --c-line: #e2dff5;
 }
 
 /* ---------- Theme tokens (used as bg-page, text-ink, border-line, ...) ---------- */
@@ -37,6 +39,7 @@
   --color-surface: var(--c-surface);
   --color-brand: var(--c-brand);
   --color-brand-dark: var(--c-brand-dark);
+  --color-accent: var(--c-accent);
   --color-ink: var(--c-ink);
   --color-muted: var(--c-muted);
   --color-line: var(--c-line);
@@ -141,7 +144,7 @@ html.theme-transition *::after {
   position: absolute;
   left: 0;
   top: 0;
-  color: var(--color-brand);
+  color: var(--color-accent);
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -248,6 +251,7 @@ html.theme-transition *::after {
 html[data-welcome="playing"] .animate-fade-up {
   animation-play-state: paused;
 }
+
 /* ---------- Case-study pop-up ---------- */
 dialog.modal-dialog[open] {
   animation: modal-in 0.25s ease-out;
@@ -276,7 +280,6 @@ dialog.modal-dialog[open]::backdrop {
     opacity: 1;
   }
 }
-
 
 /* ---------- Footer: scrolling tech strip and wordmark ---------- */
 .marquee {
@@ -318,6 +321,42 @@ dialog.modal-dialog[open]::backdrop {
   -webkit-text-stroke-color: var(--color-brand);
 }
 
+/* ---------- Hero: gradient name, typing cursor, floating badges ---------- */
+.gradient-name {
+  background: linear-gradient(90deg, var(--color-ink), var(--color-brand), var(--color-accent), var(--color-ink));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: name-shine 8s linear infinite;
+}
+
+@keyframes name-shine {
+  to {
+    background-position: -300% 0;
+  }
+}
+
+.type-cursor {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.float-badge {
+  animation: float-badge 6s ease-in-out infinite;
+}
+
+@keyframes float-badge {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
 /* ---------- Accessibility: reduce motion (keep this block last) ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -341,4 +380,17 @@ dialog.modal-dialog[open]::backdrop {
     opacity: 1;
     transform: none;
   }
+}
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
 }

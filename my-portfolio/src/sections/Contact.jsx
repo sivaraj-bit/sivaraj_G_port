@@ -11,6 +11,9 @@ const emailAddress = socialLinks
 
 const MESSAGE_LIMIT = 3000;
 
+// Resting angle of each stamp
+const stampAngles = ["-rotate-6", "rotate-3", "-rotate-2"];
+
 function Contact() {
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -105,183 +108,166 @@ function Contact() {
     }
   };
 
-  const inputClasses =
-    "w-full rounded-xl border border-line bg-page px-4 py-4 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-brand";
+  const blank =
+    "mx-0 w-full min-w-0 border-b-2 border-dashed border-brand bg-transparent px-1 text-center font-semibold text-brand outline-none placeholder:font-normal placeholder:text-muted focus:border-solid focus:border-accent sm:mx-2 sm:w-64";
 
   return (
     <section
       id="contact"
-      className="bg-page px-6 py-24 text-ink md:px-10"
+      className="overflow-hidden bg-page px-5 py-24 text-ink md:px-10 md:py-28"
     >
-      <div className="mx-auto max-w-6xl">
-        {/* Heading */}
-        <div className="mb-12 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-brand">
-            Contact
-          </p>
+      <style>{`@keyframes fly {
+        from { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+        to { transform: translate(60vw, -420px) rotate(20deg); opacity: 0; }
+      }`}</style>
 
-          <h2 className="text-4xl font-bold md:text-5xl">
-            Let&apos;s Work Together<span className="text-brand">.</span>
-          </h2>
+      <div className="mx-auto max-w-4xl">
+        <h2 className="text-center text-5xl font-bold tracking-tight md:text-7xl">
+          Write to me<span className="text-brand">.</span>
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-center leading-7 text-muted">
+          I am looking for an entry-level full stack developer role. Fill in the
+          blanks and I will get back to you.
+        </p>
 
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted sm:text-base">
-            I am looking for an entry-level full stack developer role. If you
-            have an opening, a project idea or just a question, send me a
-            message and I will get back to you.
-          </p>
-        </div>
+        {/* Letter on top of two more sheets, for depth */}
+        <div className="relative mt-16">
+          <div className="absolute inset-0 translate-y-3 rotate-2 rounded-2xl border border-line bg-surface" />
+          <div className="absolute inset-0 translate-y-1 -rotate-1 rounded-2xl border border-line bg-surface" />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {/* Contact information */}
-          <div className="flex flex-col rounded-2xl border border-line bg-card p-7 md:p-9">
-            <h3 className="mb-2 text-xl font-bold">Get in touch</h3>
-            <p className="mb-8 text-sm leading-6 text-muted">
-              The quickest way to reach me is by email. You can also find me on
-              GitHub and LinkedIn.
-            </p>
-
-            <div className="space-y-3">
-              {contactLinks.map(({ name, href, icon: Icon, external }) => (
-                <a
-                  key={name}
-                  href={href}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
-                  className="group flex items-center gap-4 rounded-xl border border-line bg-surface p-4 text-sm text-ink transition-colors duration-300 hover:border-brand"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card text-brand">
-                    <Icon size={18} />
-                  </span>
-
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-xs text-muted">{name}</span>
-                    <span className="block break-all font-medium">
-                      {name === "Email"
-                        ? emailAddress
-                        : href.replace("https://", "").replace("www.", "")}
-                    </span>
-                  </span>
-
-                  <ArrowUpRight
-                    size={16}
-                    className="shrink-0 text-muted transition-colors group-hover:text-brand"
-                  />
-                </a>
-              ))}
+          <form
+            onSubmit={handleSubmit}
+            className="relative rounded-2xl border border-line border-t-8 border-t-brand bg-card p-6 shadow-2xl sm:p-12"
+          >
+            {/* Honeypot field (hidden from real visitors) */}
+            <div className="hidden" aria-hidden="true">
+              <label>
+                Company
+                <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+              </label>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-line px-6 py-3 text-sm font-semibold text-ink transition-colors duration-300 hover:border-brand hover:text-brand"
-              >
-                {copied ? <Check size={16} /> : <Copy size={16} />}
-                {copied ? "Copied!" : "Copy email"}
-              </button>
-
-              <a
-                href="/Sivaraj_G_CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-line px-6 py-3 text-sm font-semibold text-ink transition-colors duration-300 hover:border-brand hover:text-brand"
-              >
-                View My CV
-                <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
-
-          {/* Contact form */}
-          <div className="rounded-2xl border border-line bg-card p-7 md:p-9">
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Honeypot field (hidden from real visitors) */}
-              <div className="hidden" aria-hidden="true">
-                <label>
-                  Company
-                  <input
-                    type="text"
-                    name="company"
-                    tabIndex={-1}
-                    autoComplete="off"
-                  />
-                </label>
-              </div>
-
-              <div>
-                <label htmlFor="contact-name" className="sr-only">
-                  Your Name
-                </label>
+            <div className="font-display text-xl leading-[2.6] sm:text-3xl sm:leading-[2.4]">
+              <p>Hi Sivaraj,</p>
+              <p>
+                <label htmlFor="contact-name">My name is</label>
                 <input
                   id="contact-name"
                   type="text"
                   name="name"
-                  placeholder="Your Name"
+                  placeholder="your name"
                   autoComplete="name"
                   required
                   maxLength={100}
-                  className={inputClasses}
+                  className={blank}
                 />
-              </div>
-
-              <div>
-                <label htmlFor="contact-email" className="sr-only">
-                  Your Email
-                </label>
+              </p>
+              <p>
+                <label htmlFor="contact-email">and you can reply to</label>
                 <input
                   id="contact-email"
                   type="email"
                   name="email"
-                  placeholder="Your Email"
+                  placeholder="your email"
                   autoComplete="email"
                   required
                   maxLength={254}
-                  className={inputClasses}
+                  className={blank}
                 />
-              </div>
+              </p>
+              <label htmlFor="contact-message">Here is what I want to say:</label>
+            </div>
 
-              <div>
-                <label htmlFor="contact-message" className="sr-only">
-                  Your Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  placeholder="Your Message"
-                  rows="6"
-                  required
-                  maxLength={MESSAGE_LIMIT}
-                  onChange={(e) => setMessageLength(e.target.value.length)}
-                  className={`${inputClasses} resize-none`}
-                />
-                <p className="mt-2 text-right text-xs text-muted">
-                  {messageLength} / {MESSAGE_LIMIT}
-                </p>
-              </div>
+            {/* Lined paper */}
+            <textarea
+              id="contact-message"
+              name="message"
+              placeholder="Type your message here"
+              rows="5"
+              required
+              maxLength={MESSAGE_LIMIT}
+              onChange={(e) => setMessageLength(e.target.value.length)}
+              className="mt-3 w-full resize-none bg-[repeating-linear-gradient(transparent_0_2.25rem,rgba(127,127,127,0.3)_2.25rem_calc(2.25rem+1px))] bg-local text-base leading-[calc(2.25rem+1px)] text-ink outline-none placeholder:text-muted sm:text-lg sm:leading-[calc(2.25rem+1px)]"
+            />
+            <p className="mt-2 text-right text-xs text-muted">
+              {messageLength} / {MESSAGE_LIMIT}
+            </p>
 
-              {status.message && (
-                <p
-                  role={status.type === "error" ? "alert" : "status"}
-                  className={`text-sm leading-6 ${
-                    status.type === "success"
-                      ? "text-brand"
-                      : "text-red-600 dark:text-red-400"
-                  }`}
-                >
-                  {status.message}
-                </p>
-              )}
+            {status.message && (
+              <p
+                role={status.type === "error" ? "alert" : "status"}
+                className={`mt-3 text-sm leading-6 ${
+                  status.type === "success"
+                    ? "text-brand"
+                    : "text-red-600 dark:text-red-400"
+                }`}
+              >
+                {status.message}
+              </p>
+            )}
 
+            <div className="relative mt-6 flex justify-end">
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-page transition-colors duration-300 hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-lg border-b-4 border-brand-dark bg-brand px-8 py-3.5 text-sm font-semibold text-page active:translate-y-1 active:border-b-0 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {loading ? "Sending..." : "Send Message"}
+                {loading ? "Sending..." : "Send my letter"}
                 {!loading && <Send size={16} />}
               </button>
-            </form>
-          </div>
+
+              {/* Paper plane flies away after sending */}
+              {status.type === "success" && (
+                <Send
+                  size={40}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-8 top-0 text-accent [animation:fly_1.6s_ease-in_forwards] motion-reduce:hidden"
+                />
+              )}
+            </div>
+          </form>
+        </div>
+
+        {/* Contact links as 3D stamps */}
+        <ul className="mt-20 grid gap-6 sm:grid-cols-3">
+          {contactLinks.map(({ name, href, icon: Icon, external }, i) => (
+            <li key={name} className="min-w-0">
+              <a
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+                className={`flex h-full flex-col items-center rounded-lg border-4 border-dashed border-line bg-card p-5 text-center shadow-xl transition-all duration-300 hover:-translate-y-2 hover:rotate-0 hover:border-brand ${stampAngles[i % stampAngles.length]}`}
+              >
+                <Icon size={28} className="text-brand" />
+                <span className="mt-3 font-semibold">{name}</span>
+                <span className="mt-1 break-all text-xs text-muted">
+                  {name === "Email"
+                    ? emailAddress
+                    : href.replace("https://", "").replace("www.", "")}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 flex flex-wrap justify-center gap-6 text-sm font-semibold">
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="inline-flex items-center gap-1.5 hover:text-brand"
+          >
+            {copied ? <Check size={16} /> : <Copy size={16} />}
+            {copied ? "Copied!" : "Copy email"}
+          </button>
+          <a
+            href="/Sivaraj_G_CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 hover:text-brand"
+          >
+            View My CV
+            <ArrowUpRight size={16} />
+          </a>
         </div>
       </div>
     </section>

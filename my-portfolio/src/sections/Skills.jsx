@@ -33,12 +33,12 @@ function getLevel(percentage) {
 }
 
 function Skills() {
-  const gridRef = useRef(null);
+  const listRef = useRef(null);
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
+    const list = listRef.current;
+    if (!list) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -50,75 +50,64 @@ function Skills() {
       { threshold: 0.2 }
     );
 
-    observer.observe(grid);
+    observer.observe(list);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section
-      id="skills"
-      className="bg-page px-6 py-24 text-ink md:px-10"
-    >
+    <section id="skills" className="bg-page px-5 py-24 text-ink md:px-10 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-14 text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-brand">
-            My Skills
-          </p>
+        <h2 className="text-center text-5xl font-bold tracking-tight md:text-7xl">
+          Skills<span className="text-brand">.</span>
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-center text-muted">
+          The tools I use to build web applications. The percentages are my own
+          assessment of where I am today.
+        </p>
 
-          <h2 className="text-3xl font-bold md:text-5xl">
-            Technologies I Work With
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-xl text-muted">
-            The tools I use to build responsive, full stack web applications.
-            The percentages are my own assessment of where I am today.
-          </p>
-        </div>
-
-        <div
-          ref={gridRef}
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-        >
+        <ul ref={listRef} className="mt-16 grid gap-x-16 gap-y-9 lg:grid-cols-2">
           {skills.map(({ name, Icon, percentage }, index) => (
-            <article
-              key={name}
-              className="group rounded-xl border border-line bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand"
-            >
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-surface text-3xl text-brand transition-transform duration-300 group-hover:scale-110">
-                  <Icon aria-hidden="true" />
-                </div>
+            <li key={name} className="group flex items-center gap-4">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-b-[6px] border-line bg-card text-2xl text-brand transition-transform duration-300 group-hover:-translate-y-1">
+                <Icon aria-hidden="true" />
+              </span>
 
-                <div className="flex-1">
-                  <h3 className="font-semibold text-ink">{name}</h3>
-                  <p className="mt-1 text-xs text-muted">
-                    <span className="font-medium text-brand">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="font-semibold">{name}</h3>
+                  <p className="shrink-0 text-xs text-muted">
+                    {getLevel(percentage)}{" "}
+                    <span className="ml-1 font-display text-lg font-bold text-ink">
                       {percentage}%
-                    </span>{" "}
-                    · {getLevel(percentage)}
+                    </span>
                   </p>
                 </div>
-              </div>
 
-              <div
-                className="mt-5 h-2 w-full overflow-hidden rounded-full bg-line"
-                role="progressbar"
-                aria-label={`${name} self-assessed proficiency`}
-                aria-valuenow={percentage}
-                aria-valuemin={0}
-                aria-valuemax={100}
-              >
+                {/* 3D bar */}
                 <div
-                  className="h-full rounded-full bg-brand transition-[width] duration-1000 ease-out"
-                  style={{
-                    width: inView ? `${percentage}%` : "0%",
-                    transitionDelay: `${index * 80}ms`,
-                  }}
-                />
+                  className="mt-4 h-4 bg-line pr-0"
+                  role="progressbar"
+                  aria-label={`${name} self-assessed proficiency`}
+                  aria-valuenow={percentage}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
+                  <div
+                    className="relative h-full bg-brand transition-[width] duration-1000 ease-out motion-reduce:transition-none"
+                    style={{
+                      width: inView ? `${percentage}%` : "0%",
+                      transitionDelay: `${index * 80}ms`,
+                    }}
+                  >
+                    {/* Top and side faces give the bar its depth */}
+                    <span className="absolute bottom-full left-0 h-2 w-full origin-bottom bg-brand opacity-60 [transform:skewX(-45deg)]" />
+                    <span className="absolute left-full top-0 h-full w-2 origin-left bg-brand-dark [transform:skewY(-45deg)]" />
+                  </div>
+                </div>
               </div>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

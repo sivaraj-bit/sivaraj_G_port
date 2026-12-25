@@ -4,7 +4,24 @@ const STORAGE_KEY = "portfolio-welcome-seen";
 const WORD = "Hello";
 
 const SHOW_MS = 3000; // how long the animation plays before closing
-const EXIT_MS = 800; // must match the close transition in index.css
+const EXIT_MS = 800; // how long the circle takes to close
+
+// Animations used only by this screen
+const styles = `
+  @keyframes pop-up {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes ball-drop {
+    0% { opacity: 0; transform: translateY(-60vh); }
+    1% { opacity: 1; }
+    45% { transform: translateY(0) scale(1.4, 0.6); }
+    62% { transform: translateY(-70px) scale(0.9, 1.1); }
+    78% { transform: translateY(0) scale(1.2, 0.8); }
+    89% { transform: translateY(-20px) scale(1); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+`;
 
 function shouldSkip() {
   try {
@@ -22,6 +39,7 @@ function WelcomeScreen() {
   const [phase, setPhase] = useState(() => (shouldSkip() ? "done" : "show"));
   const skipButtonRef = useRef(null);
   const isDone = phase === "done";
+  const isExit = phase === "exit";
 
   // Tell the page while the welcome screen is playing, so the hero waits
   useLayoutEffect(() => {
@@ -85,63 +103,52 @@ function WelcomeScreen() {
       role="dialog"
       aria-modal="true"
       aria-label="Welcome"
-      className={`welcome-screen ${phase === "exit" ? "welcome-exit" : ""}`}
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-card px-5 text-center text-ink"
+      style={{
+        // On exit the screen shrinks into a circle and shows the site
+        clipPath: isExit ? "circle(0% at 50% 50%)" : "circle(150% at 50% 50%)",
+        transition: `clip-path ${EXIT_MS}ms cubic-bezier(0.76, 0, 0.24, 1)`,
+      }}
     >
-      <div className="flex flex-col items-center px-6 text-center">
-        {/* The word, drawn letter by letter */}
-        <div className="inline-block">
-          <p
-            aria-label={WORD}
-            className="font-display text-7xl font-bold leading-none text-ink sm:text-9xl"
-          >
-            {WORD.split("").map((letter, index) => (
-              <span
-                key={index}
-                aria-hidden="true"
-                className="hello-letter"
-                style={{ animationDelay: `${index * 90}ms` }}
-              >
-                {letter}
-              </span>
-            ))}
-            <span
-              aria-hidden="true"
-              className="hello-dot text-brand"
-              style={{ animationDelay: `${WORD.length * 90 + 120}ms` }}
-            >
-              .
-            </span>
-          </p>
+      <style>{styles}</style>
 
-          {/* Hand-drawn underline */}
-          <svg
-            viewBox="0 0 300 20"
-            className="mt-2 w-full text-brand"
-            fill="none"
+      {/* Hello, with a ball that bounces in as the full stop */}
+      <p
+        aria-label={WORD}
+        className="flex items-end font-display text-7xl font-bold leading-none sm:text-9xl"
+      >
+        {WORD.split("").map((letter, index) => (
+          <span
+            key={index}
             aria-hidden="true"
+            className="inline-block"
+            style={{
+              animation: `pop-up 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) ${index * 90}ms backwards`,
+            }}
           >
-            <path
-              className="hello-underline"
-              d="M4 13 C 60 3, 120 3, 180 9 S 270 15, 296 5"
-              pathLength="1"
-              stroke="currentColor"
-              strokeWidth="5"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
+            {letter}
+          </span>
+        ))}
+        <span
+          aria-hidden="true"
+          className="mb-[0.1em] ml-[0.08em] inline-block h-[0.18em] w-[0.18em] origin-bottom rounded-full bg-brand"
+          style={{ animation: "ball-drop 1.2s ease-in 0.5s backwards" }}
+        />
+      </p>
 
-        <p className="hello-sub mt-6 text-sm uppercase tracking-[0.25em] text-muted sm:text-base">
-          I&apos;m <span className="font-semibold text-ink">Sivaraj</span> ·
-          Full Stack Developer
-        </p>
-      </div>
+      <p
+        className="mt-6 text-base text-muted sm:text-xl"
+        style={{ animation: "pop-up 0.6s ease-out 1.7s backwards" }}
+      >
+        I&apos;m <span className="font-semibold text-ink">Sivaraj</span>, a Full
+        Stack Developer
+      </p>
 
       <button
         ref={skipButtonRef}
         type="button"
         onClick={() => setPhase("exit")}
-        className="absolute bottom-8 right-8 rounded-full border border-line px-5 py-2 text-xs font-medium text-muted transition-colors duration-300 hover:border-brand hover:text-brand"
+        className="absolute bottom-8 right-8 rounded-full border border-line px-5 py-2 text-xs font-medium text-muted transition-colors hover:border-brand hover:text-brand"
       >
         Skip
       </button>
